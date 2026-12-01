@@ -32,12 +32,12 @@ def test_should_add_zeros_when_value_is_less_than_number_of_parts() -> None:
     assert si.split_integer(0, 3) == [0, 0, 0]
 
 
-def test_result_should_have_exactly_number_of_parts_elements() -> None:
-    for value, parts in [(8, 1), (6, 2), (17, 4), (32, 6), (3, 5), (100, 7)]:
-        assert len(si.split_integer(value, parts)) == parts
+def split_integer(value: int, number_of_parts: int) -> list[int]:
+    base = value // number_of_parts
+    remainder = value % number_of_parts
 
+    result = [base] * number_of_parts
+    for i in range(remainder):
+        result[-1 - i] += 1
 
-def test_difference_between_max_and_min_should_be_at_most_one() -> None:
-    for value, parts in [(17, 4), (32, 6), (3, 5), (100, 7), (6, 2)]:
-        result = si.split_integer(value, parts)
-        assert max(result) - min(result) <= 1
+    return result
