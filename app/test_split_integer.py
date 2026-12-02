@@ -28,18 +28,14 @@ def test_should_add_zeros_when_value_is_less_than_number_of_parts() -> None:
     assert 0 in parts
 
 
-def test_even_split() -> None:
-    assert split_integer(8, 2) == [4, 4]
+def test_uneven_parts_differ_by_at_most_one() -> None:
+    parts = split_integer(18, 4)
+    assert max(parts) - min(parts) <= 1
 
 
-def test_sorted_result() -> None:
-    result = split_integer(18, 4)
-    assert result == sorted(result)
+def test_uneven_split_has_expected_parts() -> None:
+    assert split_integer(18, 4) == [4, 4, 5, 5]
 
 
-def test_sum_is_preserved() -> None:
-    assert sum(split_integer(18, 4)) == 18
-
-
-def test_number_of_parts() -> None:
+def test_result_has_requested_number_of_parts() -> None:
     assert len(split_integer(18, 4)) == 4
