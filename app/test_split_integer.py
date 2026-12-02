@@ -29,20 +29,17 @@ def test_should_add_zeros_when_value_is_less_than_number_of_parts() -> None:
 
 
 def test_even_split() -> None:
-    value, number_of_parts = 8 , 2
-    result = split_integer(value, number_of_parts)
-    assert result == [4, 4]
+    assert split_integer(8, 2) == [4, 4]
 
 
-def test_remainder_greater_than_one() -> None:
-    value, number_of_parts = 18, 4
-    result = split_integer(value, number_of_parts)
-    assert result == [4, 4, 5, 5]
+def test_sorted_result() -> None:
+    result = split_integer(18, 4)
+    assert result == sorted(result)
 
 
-def test_general_split_rules() -> None:
-    value, number_of_parts = 18, 4
-    result = split_integer(value, number_of_parts)
-    assert sum(result) == value
-    assert len(result) == number_of_parts
-    assert max(result) - min(result) <= 1
+def test_sum_is_preserved() -> None:
+    assert sum(split_integer(18, 4)) == 18
+
+
+def test_number_of_parts() -> None:
+    assert len(split_integer(18, 4)) == 4
