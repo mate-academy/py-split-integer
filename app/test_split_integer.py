@@ -2,11 +2,10 @@ import pytest
 
 from app import split_integer
 
+CASES = [(8, 1), (6, 2), (17, 4), (32, 6), (1, 5), (100, 7)]
 
-@pytest.mark.parametrize(
-    "value, number_of_parts",
-    [(8, 1), (6, 2), (17, 4), (32, 6), (1, 5), (100, 7)],
-)
+
+@pytest.mark.parametrize("value, number_of_parts", CASES)
 def test_sum_of_parts_should_be_equal_to_value(
         value: int,
         number_of_parts: int
@@ -14,10 +13,7 @@ def test_sum_of_parts_should_be_equal_to_value(
     assert sum(split_integer.split_integer(value, number_of_parts)) == value
 
 
-@pytest.mark.parametrize(
-    "value, number_of_parts",
-    [(8, 1), (6, 2), (17, 4), (32, 6), (1, 5), (100, 7)],
-)
+@pytest.mark.parametrize("value, number_of_parts", CASES)
 def test_should_return_exactly_number_of_parts_elements(
         value: int,
         number_of_parts: int
@@ -26,10 +22,7 @@ def test_should_return_exactly_number_of_parts_elements(
     assert len(parts) == number_of_parts
 
 
-@pytest.mark.parametrize(
-    "value, number_of_parts",
-    [(8, 1), (6, 2), (17, 4), (32, 6), (1, 5), (100, 7)],
-)
+@pytest.mark.parametrize("value, number_of_parts", CASES)
 def test_difference_between_max_and_min_should_be_not_greater_than_one(
         value: int,
         number_of_parts: int
@@ -38,10 +31,7 @@ def test_difference_between_max_and_min_should_be_not_greater_than_one(
     assert max(parts) - min(parts) <= 1
 
 
-@pytest.mark.parametrize(
-    "value, number_of_parts",
-    [(17, 4), (32, 6), (5, 3), (100, 7)],
-)
+@pytest.mark.parametrize("value, number_of_parts", CASES)
 def test_parts_should_be_sorted_ascending(
         value: int,
         number_of_parts: int
