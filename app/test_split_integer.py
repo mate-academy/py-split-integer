@@ -17,6 +17,7 @@ def test_sum_of_the_parts_should_be_equal_to_value(
 ) -> None:
     assert (
         sum(split_integer(value, parts)) == value
+        and len(split_integer(value, parts)) == parts
     ), f"Sum not equal to {value} in case of {parts} parts."
 
 
@@ -32,9 +33,8 @@ def test_should_split_into_equal_parts_when_value_divisible_by_parts(
         parts: int
 ) -> None:
     result = split_integer(value, parts)
-    equal_values = [result[i] == result[0] for i in range(len(result))]
     assert (
-        all(equal_values)
+        result == [result[0]] * len(result)
     ), (f"The {parts} parts are not equal for {value} value")
 
 
@@ -69,6 +69,7 @@ def test_parts_should_be_sorted_when_they_are_not_equal(
     result = split_integer(value, parts)
     assert (
         result == sorted(copy.deepcopy(result))
+        and result[-1] - result[0] <= 1
     ), (f"The {parts} parts are not sorted for {value} value.")
 
 
