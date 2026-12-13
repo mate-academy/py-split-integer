@@ -1,5 +1,6 @@
 from app.split_integer import split_integer
 
+
 def test_sum_of_the_parts_should_be_equal_to_value() -> None:
     value = 8
     number_of_parts = 3
@@ -13,7 +14,6 @@ def test_should_split_into_equal_parts_when_value_divisible_by_parts() -> None:
     arr = split_integer(value, number_of_parts)
     result = [4, 4, 4]
     assert result == arr
-
 
 
 def test_should_return_part_equals_to_value_when_split_into_one_part() -> None:
