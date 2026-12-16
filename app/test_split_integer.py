@@ -83,6 +83,7 @@ def test_should_add_zeros_when_value_is_less_than_number_of_parts(
 @pytest.mark.parametrize(
     "value,splits,expect",
     [
+        (6, 2, [3, 3]),
         (17, 4, [4, 4, 4, 5]),
         (32, 6, [5, 5, 5, 5, 6, 6]),
     ]
