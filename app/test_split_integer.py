@@ -1,6 +1,7 @@
+
 import pytest
 
-from app.split_integer import split_integer
+from app import split_integer
 
 
 @pytest.mark.parametrize(
@@ -15,13 +16,16 @@ from app.split_integer import split_integer
         (1, 10),
     ]
 )
-def test_should_split_into_equal_parts_when_value_divisible_by_parts(
+def test_should_split_value_into_balanced_parts(
     value: int, splits: int
 ) -> None:
-    result = split_integer(value, splits)
+    result = split_integer.split_integer(value, splits)
+
+    assert len(result) == splits
+    assert all(isinstance(part, int) for part in result)
     assert (
-        result[-1] - result[0] <= 1
-    ), "value should be splitted into equal parts"
+        max(result) - min(result) <= 1
+    ), "value should be split into equal parts"
 
 
 @pytest.mark.parametrize(
@@ -34,12 +38,11 @@ def test_should_split_into_equal_parts_when_value_divisible_by_parts(
 def test_should_return_part_equals_to_value_when_split_into_one_part(
     value: int, splits: int, expect: list
 ) -> None:
-    result = split_integer(value, splits)
     assert (
-        result == expect
+        split_integer.split_integer(value, splits) == expect
     ), (
         "test should return single part equal to value when "
-        "splitted into one part"
+        "split into one part"
     )
 
 
@@ -55,7 +58,7 @@ def test_should_return_part_equals_to_value_when_split_into_one_part(
 def test_parts_should_be_sorted_when_they_are_not_equal(
     value: int, splits: int
 ) -> None:
-    result = split_integer(value, splits)
+    result = split_integer.split_integer(value, splits)
     assert (
         result == sorted(result)
     ), "parts should be sorted"
@@ -72,7 +75,19 @@ def test_parts_should_be_sorted_when_they_are_not_equal(
 def test_should_add_zeros_when_value_is_less_than_number_of_parts(
     value: int, splits: int, expect: list
 ) -> None:
-    result = split_integer(value, splits)
     assert (
-        result == expect
+        split_integer.split_integer(value, splits) == expect
     ), "split_integer should use zeros when value is less than number of parts"
+
+
+@pytest.mark.parametrize(
+    "value,splits,expect",
+    [
+        (17, 4, [4, 4, 4, 5]),
+        (32, 6, [5, 5, 5, 5, 6, 6]),
+    ]
+)
+def test_should_return_expected_parts(
+    value: int, splits: int, expect: list
+) -> None:
+    assert split_integer.split_integer(value, splits) == expect
