@@ -4,7 +4,7 @@ from app.split_integer import split_integer
 def test_sum_of_the_parts_should_be_equal_to_value() -> None:
     value = 15
     number_of_parts = 5
-    list_num = split_integer (value, number_of_parts)
+    list_num = split_integer(value, number_of_parts)
     assert sum(list_num) == value
 
 
@@ -27,7 +27,6 @@ def test_parts_should_be_sorted_when_they_are_not_equal() -> None:
     number_of_parts = 4
     list_num = split_integer(value, number_of_parts)
     assert list_num == sorted(list_num)
-
 
 
 def test_should_add_zeros_when_value_is_less_than_number_of_parts() -> None:
