@@ -26,10 +26,10 @@ def test_number_of_created_parts_should_be_equal_to_parameter() -> None:
 
 
 def test_parts_should_be_sorted_when_they_are_not_equal() -> None:
-    value = 19
+    value = 17
     number_of_parts = 4
     list_num = split_integer(value, number_of_parts)
-    assert list_num == sorted(list_num)
+    assert list_num == [4, 4, 4, 5]
 
 
 def test_difference_between_parts_should_not_exceed_one() -> None:
