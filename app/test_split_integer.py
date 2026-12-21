@@ -1,21 +1,55 @@
-from app.split_integer import split_integer
+import pytest
+
+from app.restore_names import restore_names
 
 
-def test_sum_of_the_parts_should_be_equal_to_value() -> None:
-    pass
-
-
-def test_should_split_into_equal_parts_when_value_divisible_by_parts() -> None:
-    pass
-
-
-def test_should_return_part_equals_to_value_when_split_into_one_part() -> None:
-    pass
-
-
-def test_parts_should_be_sorted_when_they_are_not_equal() -> None:
-    pass
-
-
-def test_should_add_zeros_when_value_is_less_than_number_of_parts() -> None:
-    pass
+@pytest.mark.parametrize(
+    "users,expected",
+    [
+        (
+            [
+                {
+                    "first_name": None,
+                    "last_name": "Holy",
+                    "full_name": "Jack Holy",
+                },
+                {
+                    "last_name": "Adams",
+                    "full_name": "Mike Adams",
+                },
+            ],
+            [
+                {
+                    "first_name": "Jack",
+                    "last_name": "Holy",
+                    "full_name": "Jack Holy",
+                },
+                {
+                    "first_name": "Mike",
+                    "last_name": "Adams",
+                    "full_name": "Mike Adams",
+                },
+            ],
+        ),
+        (
+            [
+                {
+                    "first_name": "John",
+                    "last_name": "Doe",
+                    "full_name": "John Doe",
+                }
+            ],
+            [
+                {
+                    "first_name": "John",
+                    "last_name": "Doe",
+                    "full_name": "John Doe",
+                }
+            ],
+        ),
+        ([], []),
+    ],
+)
+def test_restore_names(users: list[dict], expected: list[dict]) -> None:
+    assert restore_names(users) is None
+    assert users == expected
